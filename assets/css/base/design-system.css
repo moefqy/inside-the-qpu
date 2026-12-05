@@ -1,0 +1,161 @@
+/* INSIDE THE QPU — Design System & Tokens */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 0;
+    border-color: var(--border-subtle);
+}
+
+:root {
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Dark Lab Palette (Default) */
+    --bg-app: #080c13;
+    --bg-header: #0d121c;
+    --bg-surface: #111723;
+    --bg-panel: #151c2a;
+    --bg-elevated: #1d2536;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.30);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8492a6;
+    --text-on-accent: #020617;
+    --text-advantage: #34d399;
+    --text-challenge: #fb7185;
+    --text-warn: #fbbf24;
+    --label-bg: rgba(12, 17, 27, 0.94);
+
+    /* Range Slider Tokens */
+    --slider-track: rgba(148, 163, 184, 0.28);
+    --slider-thumb-border: #ffffff;
+    --slider-thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+
+    /* Keycap Tokens */
+    --keycap-border: rgba(148, 163, 184, 0.24);
+    --keycap-ledger: rgba(148, 163, 184, 0.44);
+    --keycap-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+
+    /* Active Modality Accent (driven by html[data-modality]) */
+    --mod-accent: #38bdf8;
+    --mod-accent-light: #0369a1;
+    --lab-accent: var(--mod-accent);
+    --lab-accent-light: var(--mod-accent-light);
+    --lab-accent-text: var(--lab-accent);
+
+    /* Motion */
+    --ease-lab: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Per-Modality Accent Tokens (Zero Inline Styles in HTML/JS) */
+[data-modality="superconducting"] {
+    --mod-accent: #38bdf8;
+    --mod-accent-light: #0369a1;
+}
+[data-modality="trapped-ions"] {
+    --mod-accent: #60a5fa;
+    --mod-accent-light: #1d4ed8;
+}
+[data-modality="neutral-atoms"] {
+    --mod-accent: #2dd4bf;
+    --mod-accent-light: #0f766e;
+}
+[data-modality="photonic"] {
+    --mod-accent: #f472b6;
+    --mod-accent-light: #be185d;
+}
+[data-modality="silicon-spin"] {
+    --mod-accent: #34d399;
+    --mod-accent-light: #047857;
+}
+[data-modality="topological"] {
+    --mod-accent: #f59e0b;
+    --mod-accent-light: #a14807;
+}
+
+html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body.lab-body {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+}
+
+::selection {
+    background-color: #38bdf8;
+    color: #020617;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+svg {
+    display: block;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+}
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+    }
+}
+
+/* Shared Surface & State Helpers */
+.lab-glass {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.is-faded {
+    opacity: 0;
+}
+
+.is-dimmed {
+    opacity: 0.5;
+}

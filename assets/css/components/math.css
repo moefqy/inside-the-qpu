@@ -1,0 +1,22 @@
+/* INSIDE THE QPU — Inline KaTeX Baseline & Scale Normalization */
+
+.math-inline .katex,
+.lab-3d-pin .katex,
+.lab-3d-label .katex,
+.hover-part-pill .katex,
+.scale-note-badge .katex,
+.pulse-btn-label .katex {
+    font-size: 1em;
+    line-height: 1;
+}
+
+.math-inline-tight .katex {
+    font-size: 0.96em;
+    line-height: 1;
+}
+
+.lab-3d-pin .katex,
+.lab-3d-label .katex,
+.pulse-btn-label .katex {
+    color: inherit;
+}

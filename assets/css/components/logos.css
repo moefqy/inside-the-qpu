@@ -1,0 +1,45 @@
+/* INSIDE THE QPU — Borderless Monochrome Notable Player SVG Logos */
+
+.player-logo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.9rem;
+    margin-top: 0.55rem;
+}
+
+.player-logo-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-secondary);
+    opacity: 0.85;
+    text-decoration: none;
+    transition: color 0.14s ease, opacity 0.14s ease, transform 0.14s var(--ease-lab);
+}
+
+.player-logo-link:hover {
+    color: var(--text-primary);
+    opacity: 1;
+    transform: translateY(-0.5px);
+}
+
+.player-logo-inline {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    color: var(--text-secondary);
+    opacity: 0.92;
+}
+
+.player-logo-svg {
+    display: block;
+    flex-shrink: 0;
+    height: 18px;
+    width: auto;
+    max-width: 100%;
+    overflow: visible;
+}
+
+.player-logo-svg-compact {
+    height: 15px;
+}

@@ -1,0 +1,62 @@
+/* INSIDE THE QPU — Light Studio Theme Overrides (loaded last) */
+
+[data-theme="light"] {
+    --bg-app: #f1f5f9;
+    --bg-header: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-panel: #f8fafc;
+    --bg-elevated: #eef2f7;
+    --border-subtle: rgba(15, 23, 42, 0.11);
+    --border-strong: rgba(15, 23, 42, 0.22);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-advantage: #059669;
+    --text-challenge: #e11d48;
+    --text-warn: #a14807;
+    --label-bg: rgba(255, 255, 255, 0.95);
+    --slider-track: rgba(15, 23, 42, 0.16);
+    --slider-thumb-border: #ffffff;
+    --slider-thumb-shadow: 0 1px 3px rgba(15, 23, 42, 0.30), 0 0 0 1px rgba(15, 23, 42, 0.12);
+    --lab-accent-text: var(--lab-accent-light);
+    --keycap-border: rgba(15, 23, 42, 0.17);
+    --keycap-ledger: rgba(15, 23, 42, 0.28);
+    --keycap-shadow: 0 3px 10px rgba(15, 23, 42, 0.10);
+}
+
+/* Active 3D Pin High-Contrast Inversion */
+[data-theme="light"] .lab-3d-pin.pin-active {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px var(--lab-accent-text), 0 6px 14px rgba(15, 23, 42, 0.24);
+}
+
+[data-theme="light"] .lab-3d-pin.pin-active .pin-num {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 0 0 1.5px var(--lab-accent);
+}
+
+/* Lighter Elevation Shadows in Light Studio */
+[data-theme="light"] .modality-tabs-nav.mobile-open {
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .disclaimer-popover {
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .mobile-sheet-backdrop.mobile-sheet-open {
+    background: rgba(15, 23, 42, 0.24);
+}
+
+[data-theme="light"] .lab-sidebar.mobile-sheet-open {
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .compare-modal {
+    background-color: rgba(15, 23, 42, 0.58);
+}
+
+[data-theme="light"] .compare-modal-shell {
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+}

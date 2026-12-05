@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-modality="superconducting">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive 3D quantum hardware atlas exploring all 6 quantum computing architectures: Superconducting, Trapped Ions, Neutral Atoms, Photonic, Silicon Spin, and Topological qubits.">
+    <meta name="keywords" content="quantum computing, QPU, quantum hardware, 3D quantum atlas, superconducting qubits, trapped ions, neutral atoms, photonic qubits, silicon spin qubits, topological qubits, Majorana">
+    <meta name="author" content="A Muh Mufqi Zuhudi">
+    <meta property="og:title" content="Inside the QPU | 3D Quantum Hardware Atlas">
+    <meta property="og:description" content="Interactive 3D quantum hardware atlas exploring all 6 quantum computing architectures: Superconducting, Trapped Ions, Neutral Atoms, Photonic, Silicon Spin, and Topological qubits.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qpu.moefqy.com/">
+    <link rel="canonical" href="https://qpu.moefqy.com/">
+    <title>Inside the QPU | 3D Quantum Hardware Atlas</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://qpu.moefqy.com/#website",
+                "url": "https://qpu.moefqy.com/",
+                "name": "Inside the QPU",
+                "description": "Interactive 3D quantum hardware atlas exploring Superconducting, Trapped Ions, Neutral Atoms, Photonic, Silicon Spin, and Topological QPU architectures.",
+                "publisher": {
+                    "@type": "Person",
+                    "name": "A Muh Mufqi Zuhudi",
+                    "url": "https://moefqy.com"
+                }
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "name": "Superconducting",
+                "url": "https://qpu.moefqy.com/"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "name": "Trapped Ions",
+                "url": "https://qpu.moefqy.com/?type=trapped-ions"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "name": "Neutral Atoms",
+                "url": "https://qpu.moefqy.com/?type=neutral-atoms"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "name": "Photonic",
+                "url": "https://qpu.moefqy.com/?type=photonic"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "name": "Silicon Spin",
+                "url": "https://qpu.moefqy.com/?type=silicon-spin"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "name": "Topological",
+                "url": "https://qpu.moefqy.com/?type=topological"
+            }
+        ]
+    }
+    </script>
+
+    <!-- Base -->
+    <link rel="stylesheet" href="assets/css/base/design-system.css">
+    <link rel="stylesheet" href="assets/css/base/animations.css">
+
+    <!-- Components -->
+    <link rel="stylesheet" href="assets/css/components/keycaps.css">
+    <link rel="stylesheet" href="assets/css/components/logos.css">
+    <link rel="stylesheet" href="assets/css/components/math.css">
+
+    <!-- Layout -->
+    <link rel="stylesheet" href="assets/css/layout/header.css">
+    <link rel="stylesheet" href="assets/css/layout/stage.css">
+    <link rel="stylesheet" href="assets/css/layout/sidebar.css">
+    <link rel="stylesheet" href="assets/css/layout/modal.css">
+
+    <!-- Theme (must be last to override) -->
+    <link rel="stylesheet" href="assets/css/base/theme.css">
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("inside-the-qpu-theme") || localStorage.getItem("atomic-labs-theme");
+                if (saved === "light") {
+                    document.documentElement.setAttribute("data-theme", "light");
+                }
+            } catch (_) {}
+        })();
+    </script>
+
+    <!-- Native Browser ES Import Map for Three.js & Addons -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="lab-body">
+
+    <!-- Top Navigation & 6 Quantum Hardware Architectures Switcher -->
+    <header class="lab-header">
+        <div class="header-row">
+            <!-- Brand -->
+            <div class="header-brand">
+                <img src="assets/img/apple-touch-icon.png" alt="Inside the QPU" class="header-logo">
+                <div class="header-brand-text">
+                    <span class="header-title">Inside the QPU</span>
+                    <span class="header-subtitle">3D Quantum Hardware Atlas</span>
+                </div>
+            </div>
+
+            <!-- 6 Quantum Hardware Types Switcher (collapsible overlay on mobile, always visible on desktop) -->
+            <nav id="modalityTabs" aria-label="Quantum Hardware Types" class="modality-tabs-nav"></nav>
+
+            <!-- Right Actions: Mobile QPU Switcher, Compare Matrix, Sidebar Toggle & Theme -->
+            <div class="header-actions">
+                <button id="mobileModalityBtn" type="button" aria-expanded="false" aria-controls="modalityTabs" aria-label="Switch QPU architecture (current: Superconducting)" title="Switch Quantum Hardware Architecture" class="mobile-mod-btn chip-lab keycap-accent">
+                    <span id="mobileModalityDot" class="mod-dot"></span>
+                    <span id="mobileModalityLabel" class="mobile-mod-label">Superconducting</span>
+                    <span class="mobile-mod-short" aria-hidden="true">QPU</span>
+                    <svg class="mobile-mod-chevron icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+
+                <button id="openCompareBtn" type="button" title="Compare All 6 Quantum Hardware Types [C]" class="compare-btn chip-lab">
+                    <svg class="compare-btn-icon icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span>Compare<span class="compare-btn-all"> All</span></span>
+                </button>
+
+                <button id="toggleSidebarBtn" type="button" title="Toggle Inspector Panel" aria-label="Toggle Inspector Panel" class="sidebar-toggle-btn icon-keycap-btn chip-lab">
+                    <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7"/></svg>
+                </button>
+
+                <button id="themeToggleBtn" type="button" title="Toggle Dark Lab / Light Studio Theme" aria-label="Toggle Dark Lab / Light Studio Theme" class="icon-keycap-btn chip-lab">
+                    <svg class="theme-icon-sun icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg class="theme-icon-moon icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Viewport 3D Lab + Clean Inspector Sidebar -->
+    <div id="labStageLayout" class="lab-stage-layout">
+
+        <!-- 3D Three.js Stage -->
+        <main class="lab-stage-main">
+            <div id="labViewport" class="lab-viewport"></div>
+
+            <!-- Subtle Orbit & Part Inspection Hint (Top-Left) -->
+            <div id="viewportHintPill" class="viewport-hint-pill lab-glass viewport-badge-lab">
+                <span>Drag to orbit &bull; Scroll to zoom &bull; Click a part or pin to inspect</span>
+            </div>
+
+            <!-- Top-Right Educational Disclaimer Keycap & Popover -->
+            <div id="disclaimerWrap" class="disclaimer-wrap">
+                <button id="disclaimerBtn" type="button" aria-expanded="false" aria-controls="disclaimerPopover" title="Educational Visualization Disclaimer" class="keycap-viewport disclaimer-btn">
+                    <svg class="disclaimer-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11v5m0-8h.01"/></svg>
+                    <span>Disclaimer</span>
+                </button>
+                <div id="disclaimerPopover" role="dialog" aria-label="Educational Visualization Disclaimer" class="disclaimer-popover lab-glass">
+                    <div class="disclaimer-popover-head">
+                        <span class="disclaimer-popover-title">Disclaimer</span>
+                        <button id="closeDisclaimerBtn" type="button" aria-label="Close disclaimer" class="chip-lab keycap-danger disclaimer-close-btn">
+                            <svg class="disclaimer-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <p class="disclaimer-popover-body">
+                        <strong>Educational visualization only.</strong> The 3D QPU layouts are schematic approximations and may not be physically exact. Listed references have not been personally verified by the author or expert-reviewed.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live 3D Hover Part Tooltip Pill (Top-Center) -->
+            <div id="hoverPartPill" class="hover-part-pill lab-glass viewport-badge-lab keycap-accent is-hidden"></div>
+
+            <!-- Floating Bottom Viewport Controls & Physical Scale Disclaimer -->
+            <div class="viewport-controls-bar">
+                <div class="viewport-controls-group">
+                    <button id="triggerGateBtn" type="button" class="pulse-trigger-btn keycap-viewport keycap-accent">
+                        <span class="mod-dot-md"></span>
+                        <span class="pulse-btn-label">Fire Gate Pulse</span>
+                        <span class="pulse-trigger-key">[Space]</span>
+                    </button>
+
+                    <button id="toggleLabelsBtn" type="button" title="Toggle Numbered 3D Anatomy Pins [L]" class="viewport-action-btn keycap-viewport">
+                        Pins
+                    </button>
+
+                    <button id="resetCamBtn" type="button" title="Reset Camera Angle [R]" class="viewport-action-btn keycap-viewport">
+                        Reset View
+                    </button>
+
+                    <button id="togglePlayBtn" type="button" title="Pause / Resume Animation" class="viewport-action-btn keycap-viewport">
+                        Pause
+                    </button>
+                </div>
+
+                <!-- Physical Scale Disclaimer Badge (Bottom-Right) -->
+                <div id="scaleNoteBadge" class="scale-note-badge lab-glass viewport-badge-lab">
+                    Scale (Composite): Cryostat ~1.5 m · Zoom Die 10 mm · Xmon ~200 µm
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Inspector Backdrop (< 1024px) -->
+        <div id="mobileInspectorBackdrop" class="mobile-sheet-backdrop" aria-hidden="true"></div>
+
+        <!-- Clean Right Inspector Drawer (Desktop) / Collapsible Bottom Sheet (Mobile < 1024px) -->
+        <aside id="labSidebar" class="lab-sidebar lab-glass">
+            <button id="mobileInspectorBtn" type="button" aria-expanded="false" aria-controls="labSidebarContent" aria-label="Show Superconducting details and controls" class="mobile-sheet-toggle">
+                <span class="mobile-sheet-title">
+                    <span id="mobileInspectorDot" class="mod-dot-md mod-dot-glow"></span>
+                    <span id="mobileInspectorLabel" class="mobile-sheet-name">Superconducting</span>
+                </span>
+                <svg class="mobile-sheet-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+            </button>
+            <div id="labSidebarContent" class="lab-sidebar-content"></div>
+        </aside>
+    </div>
+
+    <!-- Side-by-Side Comparison Matrix Modal ("Compare All 6") -->
+    <div id="compareModal" role="dialog" aria-modal="true" aria-label="Quantum Computing Hardware Architectures Comparison" class="compare-modal">
+        <div class="lab-glass compare-modal-shell">
+            <div class="compare-modal-header">
+                <div>
+                    <h2 class="compare-modal-title">Quantum Hardware Architectures</h2>
+                    <p class="compare-modal-subtitle">Select any row to inspect its 3D architecture</p>
+                </div>
+                <button id="closeCompareBtn" type="button" class="icon-keycap-btn chip-lab keycap-danger" title="Close [Esc]" aria-label="Close comparison table">
+                    <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="compare-scroll-lab">
+                <table class="compare-table-lab">
+                    <colgroup>
+                        <col class="compare-col-type">
+                        <col class="compare-col-how">
+                        <col class="compare-col-adv">
+                        <col class="compare-col-chal">
+                        <col class="compare-col-qecc">
+                        <col class="compare-col-players">
+                    </colgroup>
+                    <thead>
+                        <tr class="compare-head-row">
+                            <th class="compare-th-lab compare-th-first">Architecture</th>
+                            <th class="compare-th-lab">How It Works</th>
+                            <th class="compare-th-lab">Main Advantage</th>
+                            <th class="compare-th-lab">Main Challenge</th>
+                            <th class="compare-th-lab">Tailored QECC</th>
+                            <th class="compare-th-lab compare-th-last">Notable Players</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compareTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
